@@ -46,7 +46,12 @@ EQUIPE=["Direção","Supervisão de IA","Motion designer","Editor / finalizador"
 SERV=["Animação IA das 8 imagens","Recomposição vertical 9:16","Letreiros animados","Legendas (H e V)","Trilha licenciada","Estúdio de áudio e mixagem","Spot de rádio 30\"","Assinatura Prefeitura","2 rodadas de ajuste"]
 TAXA=["CONDECINE / registro ANCINE"]
 
-def page(fechada):
+CLARO = """
+:root{--bg:#ffffff;--surface:#f7f8fb;--surface2:#eef0f6;--border:#dde1ea;--accent:#f0c040;--accent2:#2f6fe0;--text:#14161f;--muted:#6b7090}
+p{color:#3a3e52}
+.sign{border:1px solid var(--border)}
+"""
+def page(fechada, claro=False):
     head=f"""
 <header><div class="logo">PIX<span>2</span></div>
 <div class="meta"><div class="badge">ORC-2026-250</div><br>Direção <b>Murillo Ribeiro</b><br>Cliente <b>Prefeitura de Toledo</b><br>Agência <b>VIVAS Comunicação</b><br>Data <b>14/12/2026</b></div></header>
@@ -80,7 +85,7 @@ def page(fechada):
 <div class="ft"><span>Pacote</span><span>R$ 34.500</span></div></div></div>"""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="page">{head}{mid}
+<style>{CSS}{CLARO if claro else ""}</style></head><body><div class="page">{head}{mid}
 <div class="total"><span class="t1">Investimento total</span><span class="t2">R$ 38.000,00</span></div>
 <div class="sign"><div><div class="lbl">Responsável</div><div class="nm">Murillo Ribeiro</div><div style="font-size:9px;color:#666">Direção</div><div class="line">Assinatura</div></div>
 <div><div class="lbl">Empresa</div><div class="nm">PIX2 Produção de Conteúdo LTDA</div><div style="font-size:9px;color:#666">CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
@@ -89,8 +94,8 @@ def page(fechada):
 
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
-    for nome,f in [("ORC-2026-250-proposta-cliente",False),("ORC-2026-250-proposta-FECHADA",True)]:
-        h=D/f"{nome}.html"; h.write_text(page(f))
+    for nome,f,c in [("ORC-2026-250-proposta-cliente",False,False),("ORC-2026-250-proposta-FECHADA",True,False),("ORC-2026-250-proposta-cliente-CLARO",False,True),("ORC-2026-250-proposta-FECHADA-CLARO",True,True)]:
+        h=D/f"{nome}.html"; h.write_text(page(f,c))
         pg=b.new_page(viewport={"width":794,"height":1123})
         pg.goto(f"file://{h}",wait_until="networkidle",timeout=15000); pg.wait_for_timeout(1500)
         pg.pdf(path=str(D/f"{nome}.pdf"),format="A4",margin={"top":"0","bottom":"0","left":"0","right":"0"},print_background=True,prefer_css_page_size=True)
