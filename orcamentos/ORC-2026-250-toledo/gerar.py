@@ -37,6 +37,7 @@ p{line-height:1.6;color:#c4c8dc;margin-bottom:5px}
 .sign .lbl{color:#888}
 .sign .nm{font-family:'Syne';font-weight:700;font-size:12px;margin-bottom:2px}
 .sign .line{border-top:1px solid #333;margin-top:22mm;padding-top:3px;font-size:8px;color:#666}
+.chk{list-style:none;margin:4px 0 6px}.chk li{padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed var(--border);font-size:10px}.chk li:before{content:"\\2713";position:absolute;left:2px;color:#2f9e5b;font-weight:700}
 footer{display:flex;justify-content:space-between;color:var(--muted);font-size:8px}
 """
 
@@ -66,12 +67,12 @@ def page(fechada, claro=False):
 </div>
 <div><h2>Escopo de trabalho</h2>
 <p>Produção de filme de 15" a partir das imagens fornecidas pela agência, animadas com inteligência artificial e motion design: movimentos de câmera, fogos, público e letreiros luminosos conforme roteiro. Recomposição das imagens para o formato vertical, legendas, locução, trilha e assinatura com logo da Prefeitura.</p>
-<p>Produção de spot de rádio de 30" com a mesma locução e trilha. Pacote inclui CONDECINE para veiculação em TV.</p></div>"""
+<p>Produção de spot de rádio de 30" com a mesma locução e trilha. Animação realizada via Seedance 2.5, com créditos de geração e CONDECINE inclusos no valor.</p></div>"""
     if fechada:
+        INC=["CONDECINE incluso (registro ANCINE para veiculação em TV)","Créditos de animação IA inclusos","Animação das imagens via Seedance 2.5","Motion design e letreiros animados","Locução profissional (filme + spot)","Trilha licenciada","Legendas e versões horizontal 16:9 e vertical 9:16","Spot de rádio 30\"","2 rodadas de ajuste"]
         mid=f"""<div class="card" style="flex:1"><div class="hd">O que está incluído</div><div class="bd">
-<div class="lbl">Equipe técnica</div>{tags(EQUIPE)}
-<div class="lbl">Estrutura &amp; serviços</div>{tags(SERV)}
-<div class="lbl">Taxas</div>{tags(TAXA)}</div></div>"""
+<div class="lbl">Incluso no valor</div><ul class="chk">{''.join(f'<li>{i}</li>' for i in INC)}</ul>
+<div class="lbl" style="margin-top:8px">Equipe técnica</div>{tags(EQUIPE)}</div></div>"""
     else:
         mid=f"""<div class="grid">
 <div class="card"><div class="hd">Taxas e registros</div><div class="bd">
@@ -86,7 +87,7 @@ def page(fechada, claro=False):
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{CLARO if claro else ""}</style></head><body><div class="page">{head}{mid}
-<div class="total"><span class="t1">Investimento total</span><span class="t2">R$ 38.000,00</span></div>
+<div class="total"><span class="t1">Valor final</span><span class="t2">R$ 38.000,00</span></div>
 <div class="sign"><div><div class="lbl">Responsável</div><div class="nm">Murillo Ribeiro</div><div style="font-size:9px;color:#666">Direção</div><div class="line">Assinatura</div></div>
 <div><div class="lbl">Empresa</div><div class="nm">PIX2 Produção de Conteúdo LTDA</div><div style="font-size:9px;color:#666">CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
 <footer><span>PIX2 Produção de Conteúdo LTDA · CNPJ 20.067.159/0001-30</span><span>Campina Grande do Sul/PR · ORC-2026-250 · 14/12/2026</span></footer>
@@ -94,7 +95,7 @@ def page(fechada, claro=False):
 
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/opt/pw-browsers/chromium-1243/chrome-linux64/chrome")
-    for nome,f,c in [("ORC-2026-250-proposta-cliente",False,False),("ORC-2026-250-proposta-FECHADA",True,False),("ORC-2026-250-proposta-cliente-CLARO",False,True),("ORC-2026-250-proposta-FECHADA-CLARO",True,True)]:
+    for nome,f,c in [("ORC-2026-250-proposta-FECHADA-CLARO",True,True)]:
         h=D/f"{nome}.html"; h.write_text(page(f,c))
         pg=b.new_page(viewport={"width":794,"height":1123})
         pg.goto(f"file://{h}",wait_until="networkidle",timeout=15000); pg.wait_for_timeout(1500)
