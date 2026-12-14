@@ -36,7 +36,8 @@ p{line-height:1.6;color:#c4c8dc;margin-bottom:5px}
 .sign{background:#fff;color:#111;border-radius:6px;height:62mm;padding:10mm 10mm 8mm;display:grid;grid-template-columns:1fr 1fr;gap:12mm}
 .sign .lbl{color:#888}
 .sign .nm{font-family:'Syne';font-weight:700;font-size:12px;margin-bottom:2px}
-.sign .line{border-top:1px solid #333;margin-top:22mm;padding-top:3px;font-size:8px;color:#666}
+.sign>div{display:flex;flex-direction:column}
+.sign .line{border-top:1px solid #333;margin-top:auto;padding-top:3px;font-size:8px;color:#666}
 .chk{list-style:none;margin:4px 0 6px}.chk li{padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed var(--border);font-size:10px}.chk li:before{content:"\\2713";position:absolute;left:2px;color:#2f9e5b;font-weight:700}
 footer{display:flex;justify-content:space-between;color:var(--muted);font-size:8px}
 """
@@ -54,7 +55,7 @@ p{color:#3a3e52}
 """
 def page(fechada, claro=False):
     head=f"""
-<header><div class="logo">PIX<span>2</span></div>
+<header><div class="logo">PIX<span>2</span> <small style="font-size:20px;font-weight:700;letter-spacing:2px">FILMS</small></div>
 <div class="meta"><div class="badge">ORC-2026-250</div><br>Direção <b>Murillo Ribeiro</b><br>Cliente <b>Prefeitura de Toledo</b><br>Agência <b>VIVAS Comunicação</b><br>Data <b>14/12/2026</b></div></header>
 <div class="rule"></div>
 <div class="proj">
@@ -80,7 +81,7 @@ def page(fechada, claro=False):
 <div class="row"><span>Registro ANCINE (CRT)</span><span>incluso</span></div>
 <div class="row"><span>Spot de rádio</span><span>isento</span></div></div>
 <div class="ft"><span>Subtotal</span><span class="blue">R$ 3.500</span></div></div>
-<div class="card"><div class="hd">Pacote PIX2</div><div class="bd">
+<div class="card"><div class="hd">Pacote PIX2 FILMS</div><div class="bd">
 <div class="lbl">Equipe</div>{tags(EQUIPE)}
 <div class="lbl">Estrutura &amp; serviços</div>{tags(SERV)}</div>
 <div class="ft"><span>Pacote</span><span>R$ 34.500</span></div></div></div>"""
@@ -89,8 +90,8 @@ def page(fechada, claro=False):
 <style>{CSS}{CLARO if claro else ""}</style></head><body><div class="page">{head}{mid}
 <div class="total"><span class="t1">Valor final</span><span class="t2">R$ 38.000,00</span></div>
 <div class="sign"><div><div class="lbl">Responsável</div><div class="nm">Murillo Ribeiro</div><div style="font-size:9px;color:#666">Direção</div><div class="line">Assinatura</div></div>
-<div><div class="lbl">Empresa</div><div class="nm">PIX2 Produção de Conteúdo LTDA</div><div style="font-size:9px;color:#666">CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
-<footer><span>PIX2 Produção de Conteúdo LTDA · CNPJ 20.067.159/0001-30</span><span>Campina Grande do Sul/PR · ORC-2026-250 · 14/12/2026</span></footer>
+<div><div class="lbl">Empresa</div><div class="nm">PIX2 FILMS</div><div style="font-size:9px;color:#666">PIX2 Produção de Conteúdo LTDA<br>CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
+<footer><span>PIX2 FILMS · PIX2 Produção de Conteúdo LTDA · CNPJ 20.067.159/0001-30</span><span>Campina Grande do Sul/PR · ORC-2026-250 · 14/12/2026</span></footer>
 </div></body></html>"""
 
 with sync_playwright() as p:
