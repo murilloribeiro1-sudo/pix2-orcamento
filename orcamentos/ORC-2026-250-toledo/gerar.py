@@ -88,7 +88,7 @@ def page(fechada, claro=False):
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{CLARO if claro else ""}</style></head><body><div class="page">{head}{mid}
-<div class="total"><span class="t1">Valor final</span><span class="t2">R$ 38.000,00</span></div>
+<div class="total"><span class="t1">Valor final</span><span class="t2">R$ 8.900,00</span></div>
 <div class="sign"><div><div class="lbl">Responsável</div><div class="nm">Murillo Ribeiro</div><div style="font-size:9px;color:#666">Direção</div><div class="line">Assinatura</div></div>
 <div><div class="lbl">Empresa</div><div class="nm">PIX2 FILMS</div><div style="font-size:9px;color:#666">PIX2 Produção de Conteúdo LTDA<br>CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
 <footer><span>PIX2 FILMS · PIX2 Produção de Conteúdo LTDA · CNPJ 20.067.159/0001-30</span><span>Campina Grande do Sul/PR · ORC-2026-250 · 14/12/2026</span></footer>
