@@ -77,11 +77,11 @@ def page(fechada):
 <div class="card"><div class="hd">Pacote PIX2</div><div class="bd">
 <div class="lbl">Equipe</div>{tags(EQUIPE)}
 <div class="lbl">Estrutura &amp; serviços</div>{tags(SERV)}</div>
-<div class="ft"><span>Pacote</span><span>R$ 27.500</span></div></div></div>"""
+<div class="ft"><span>Pacote</span><span>R$ 34.500</span></div></div></div>"""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="page">{head}{mid}
-<div class="total"><span class="t1">Investimento total</span><span class="t2">R$ 31.000,00</span></div>
+<div class="total"><span class="t1">Investimento total</span><span class="t2">R$ 38.000,00</span></div>
 <div class="sign"><div><div class="lbl">Responsável</div><div class="nm">Murillo Ribeiro</div><div style="font-size:9px;color:#666">Direção</div><div class="line">Assinatura</div></div>
 <div><div class="lbl">Empresa</div><div class="nm">PIX2 Produção de Conteúdo LTDA</div><div style="font-size:9px;color:#666">CNPJ 20.067.159/0001-30</div><div class="line">Assinatura / carimbo</div></div></div>
 <footer><span>PIX2 Produção de Conteúdo LTDA · CNPJ 20.067.159/0001-30</span><span>Campina Grande do Sul/PR · ORC-2026-250 · 14/12/2026</span></footer>
